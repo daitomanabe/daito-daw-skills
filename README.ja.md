@@ -41,7 +41,7 @@ python3 skills/als-generator/examples/make_example.py
 
 ## 必要な環境
 
-- **Extensions SDK** は Extensions 対応の Live と、それに対応する [Ableton 公式 SDK](https://ableton.github.io/extensions-sdk/) が必要です。API 1.0.0 のベータ版を参照している例は、使用する SDK でシグネチャと CLI を確認してください。
+- **Extensions SDK** は Extensions 対応の Live Beta と、対象ビルドに対応する [Ableton 公式 SDK](https://ableton.github.io/extensions-sdk/) が必要です。確認した Live 12・13 Beta、Node.js の要件、API 1.0.0 の例からの注意点は [互換性ノート](skills/ableton-extension-sdk/references/compatibility.md) にまとめています。
 - **Max for Live** はデバイスをロードする際に必要です。同梱スクリプトで簡単なコンテナ構造を検査できます。
 - **Link Audio** は対応アプリとアクセス可能なローカルネットワークが必要です。 [公式 Link SDK](https://github.com/Ableton/link)
 - **映像プレビュー**は Python、NumPy、OpenCV、FFmpeg を使います。**MuScriptor** は MPS または CUDA と、別途利用条件のあるモデルウェイトを使います。詳細は各スキルにあります。

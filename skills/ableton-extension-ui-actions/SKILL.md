@@ -31,13 +31,15 @@ Selection scopes pass structured selections:
 - `AudioTrack.ArrangementSelection`
 - `MidiTrack.ArrangementSelection`
 
-Resolve handles with `context.getObjectFromHandle(handle, Class)`. Use `DataModelObject` and `instanceof` when the exact type is unknown.
+Resolve handles with `context.getObjectFromHandle(handle, Class)`. Use `DataModelObject` and `instanceof` when the exact type is unknown. Verify which menu scopes the current beta exposes for Step Sequencer clips before advertising support.
 
 ## Modal Dialogs
 
 Use `context.ui.showModalDialog(url, width, height)` for webview-style UI. Supported URL schemes in the inspected beta are `file:`, `data:`, `https:`, and `http://localhost`.
 
-Use bundled HTML as a `data:text/html` URL for portable packaged extensions. The dialog must post `{ method: "close_and_send", params: [resultString] }` to Live's host message handler to resolve the promise.
+Use bundled HTML as a `data:text/html` URL for portable packaged extensions. Initialize each dialog with current inputs. Live 12.4.5b4 changed modal calls so data no longer persists across calls. [Live 12 beta notes](https://www.ableton.com/en/release-notes/live-12-beta/)
+
+The dialog posts `{ method: "close_and_send", params: [resultString] }` to Live's host message handler to resolve the promise. Validate the result before editing the Set.
 
 ## Progress Dialogs
 

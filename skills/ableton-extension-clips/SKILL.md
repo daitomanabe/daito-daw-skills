@@ -27,9 +27,10 @@ Use this for clip-level behavior. Pair with `ableton-extension-resources-analysi
    - Session slot: `clipSlot.createMidiClip(length)`
    - Arrangement track: `midiTrack.createMidiClip(startTime, duration)`
    - Take lane: `takeLane.createMidiClip(startTime, duration)`
-2. Assign `clip.notes` with `NoteDescription[]`.
-3. Use MIDI note numbers for `pitch`; use beats for `startTime` and `duration`.
-4. Preserve optional note fields only when needed: `velocity`, `muted`, `probability`, `velocityDeviation`, `releaseVelocity`, `selected`.
+2. On an existing clip, resolve the handle and confirm it is a `MidiClip`. Live 13 Beta from 13.0b26 classifies Step Sequencer clips separately. Restrict ordinary note edits to `MidiClip` and report skipped selections. [Live 13 beta notes](https://www.ableton.com/en/release-notes/live-13-beta/)
+3. Assign `clip.notes` with the complete `NoteDescription[]` to keep.
+4. Use MIDI note numbers for `pitch` and beats for `startTime` and `duration`.
+5. For a partial edit, keep existing notes and preserve their relevant optional fields, including velocity, probability, and release velocity.
 
 ## Loop and Warp Rules
 

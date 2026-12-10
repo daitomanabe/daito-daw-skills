@@ -41,7 +41,7 @@ After saving any open work, open `skills/als-generator/examples/out/Example Proj
 
 ## Requirements
 
-- **Extensions SDK** requires a Live build that supports Extensions and the matching SDK from [Ableton](https://ableton.github.io/extensions-sdk/). Some examples use API 1.0.0 from the SDK beta. Check the current SDK and Live build before copying a version-sensitive method or CLI flag.
+- **Extensions SDK** uses a supported Live beta build and its matching [Ableton SDK](https://ableton.github.io/extensions-sdk/). See the [compatibility notes](skills/ableton-extension-sdk/references/compatibility.md) for checked Live 12 and 13 beta builds, Node toolchain requirements and changes affecting the API 1.0.0 examples.
 - **Max for Live** requires access to Max for Live for device loading. The bundled wrapper checks simple container structure.
 - **Link Audio** needs compatible Link-enabled apps on an allowed local network. Use the [official Link SDK](https://github.com/Ableton/link) and its license.
 - **Video preview** uses Python, NumPy, OpenCV and FFmpeg. **MuScriptor** uses an MPS or CUDA environment and separately licensed model weights. See each skill for its constraints.

@@ -13,7 +13,7 @@ Use this for device-chain and mixer work. Pair with `ableton-extension-clips` wh
 ## Device Chain Workflow
 
 1. Get the target `Track` or `Chain`.
-2. Insert only native Live devices with `insertDevice(deviceName, index)`.
+2. Confirm the target build has the named native device and that its installed SDK supports `insertDevice(deviceName, index)` on the chosen object. Try one insertion in a separate Set when validating a new build.
 3. For existing devices, use `devices`, `deleteDevice(device)`, and `duplicateDevice(device)`.
 4. After insertion, inspect `device.parameters` and set values by parameter name where possible.
 5. Wrap batch edits in `context.withinTransaction` when the changes should be one undo step.
@@ -24,7 +24,7 @@ Use this for device-chain and mixer work. Pair with `ableton-extension-clips` wh
 - Read current value with `await parameter.getValue()`.
 - Set internal value with `await parameter.setValue(value)`.
 - Clamp numeric values to `[min, max]`.
-- For quantized parameters, prefer matching `valueItems` by name before choosing an index-like value.
+- For quantized parameters, read `valueItems` on the actual loaded device. Confirm how the labels relate to internal values and read back one write before applying a batch.
 
 ## Racks and Samples
 
@@ -40,7 +40,7 @@ Use this for device-chain and mixer work. Pair with `ableton-extension-clips` wh
 
 ## Limits
 
-The inspected SDK can insert built-in Live devices by name. It cannot load third-party plug-ins through `insertDevice`.
+In the inspected API 1.0.0 package, `insertDevice` accepts built-in devices by name. Check the installed SDK declaration before attempting to insert third-party plug-ins, preset files or other browser items.
 
 ## Reference
 

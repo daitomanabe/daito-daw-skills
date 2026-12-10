@@ -19,7 +19,7 @@ Use this for filesystem, import, render, and offline analysis workflows. Pair wi
 
 ## Render Pre-FX Audio
 
-Use `context.resources.renderPreFxAudio(audioTrack, startBeat, endBeat)` to render an arrangement beat range to a WAV file in the extension temp directory.
+Use `context.resources.renderPreFxAudio(audioTrack, startBeat, endBeat)` to render an arrangement beat range to a WAV file. The Live 12 Beta notes record source-level output from 12.4.5b11 and a macOS temp-directory access fix in 12.4.15b1. Check the host build and actual WAV levels before setting thresholds. [Live 12 beta notes](https://www.ableton.com/en/release-notes/live-12-beta/)
 
 Common uses:
 
@@ -33,12 +33,12 @@ Common uses:
 1. Render or read audio.
 2. Decode using Node/npm packages such as `audio-decode` or a project-approved decoder.
 3. Analyze offline. Do not design this as real-time DSP.
-4. Convert seconds to beats with `seconds * context.application.song.tempo / 60`.
+4. For a constant tempo and a render starting at `startBeat`, convert elapsed file time with `startBeat + seconds * tempo / 60`. For a changing tempo, use a verified time-to-beat map or analyze constant-tempo segments with explicit anchors.
 5. Apply results through SDK mutations inside a transaction when useful.
 
 ## Loop-Head Detection
 
-The inspected SDK does not expose a dedicated "find loop head" API. Implement custom analysis:
+The API 1.0.0 examples use custom analysis for loop heads. Choose a method that fits the audio.
 
 - silence trim for leading empty audio
 - onset/transient detection for rhythmic material

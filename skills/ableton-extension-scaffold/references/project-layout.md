@@ -14,7 +14,7 @@ npx "file:$ABLETON_CREATE_ARCHIVE"
 
 ## Package scripts
 
-Use this shape unless the repo already has a working local convention:
+This sample is for the API 1.0.0 toolchain. Keep the project's working scripts or use the scripts from the selected creator.
 
 ```json
 {
@@ -34,7 +34,7 @@ Use `esbuild` with `bundle: true`, `format: "cjs"`, `platform: "node"`, and `out
 
 ## Extension entry
 
-Minimal entry:
+This example pairs `initialize(activation, "1.0.0")` with `"minimumApiVersion": "1.0.0"` in the manifest. Use the installed SDK declarations to select the API version.
 
 ```ts
 import { initialize, type ActivationContext } from "@ableton-extensions/sdk";

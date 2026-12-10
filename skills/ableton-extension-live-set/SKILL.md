@@ -13,7 +13,7 @@ Use this for Live Set object model work. Pair with `ableton-extension-ui-actions
 
 1. Initialize the SDK and read `const song = context.application.song`.
 2. Work in beats for arrangement time, clip positions, and cue points.
-3. Create or edit the minimum necessary set objects.
+3. Resolve selected objects against the installed SDK. A MIDI track or arrangement selection can contain objects other than ordinary MIDI clips. Live 13 Beta from 13.0b26 classifies Step Sequencer clips separately. Apply note edits only to confirmed `MidiClip` objects. [Live 13 beta notes](https://www.ableton.com/en/release-notes/live-13-beta/)
 4. Group multi-object mutations with `context.withinTransaction` when the user should see one undo step.
 5. Wrap longer operations in `context.ui.withinProgressDialog` from `ableton-extension-ui-actions`.
 
@@ -24,7 +24,7 @@ Use this for Live Set object model work. Pair with `ableton-extension-ui-actions
 - Track state: `name`, `mute`, `solo`, `mutedViaSolo`, `arm`, `groupTrack`, `clipSlots`, `takeLanes`, `arrangementClips`, `devices`, `mixer`.
 - Track editing: `createTakeLane`, `deleteClip`, `clearClipsInRange`.
 - Take lanes: create arrangement MIDI/audio clips on a take lane.
-- Scenes and cue points: set `name`; scene tempo/signature fields are readable in the inspected beta.
+- Set scene and cue-point names using `name`. Confirm writable scene tempo and signature properties in the installed SDK. The API 1.0.0 examples use the readable fields.
 
 ## Transaction Pattern
 

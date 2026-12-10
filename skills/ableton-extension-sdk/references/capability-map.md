@@ -1,12 +1,12 @@
 # Ableton Extensions SDK Capability Map
 
-Historical API baseline: Extensions SDK package 1.0.0-beta.0, API 1.0.0. Check the package and Live versions before using these notes with a later release.
+API examples were inspected against SDK package 1.0.0-beta.0, API 1.0.0. Read the [compatibility notes](compatibility.md) for newer host behavior and check the current declarations before using these examples.
 
 ## Packages and layout
 
-- `ableton-create-extension-1.0.0-beta.0.tgz`: scaffolds projects from templates.
-- `ableton-extensions-cli-1.0.0-beta.0.tgz`: `extensions-cli run` and `extensions-cli package`.
-- `ableton-extensions-sdk-1.0.0-beta.0.tgz`: runtime SDK and TypeScript API.
+- The creator archive scaffolds projects from templates.
+- The CLI archive provides `extensions-cli run` and `extensions-cli package`.
+- The SDK archive contains the runtime library and TypeScript declarations.
 - `docs/`: local rendered guide.
 - `api/`: TypeDoc HTML.
 - `examples/`: working examples for arrangement selections, clips, context menu, modal dialog, progress dialog, strip silence, warp mode.
@@ -37,7 +37,7 @@ Historical API baseline: Extensions SDK package 1.0.0-beta.0, API 1.0.0. Check t
 
 ## Host and tooling
 
-- The baseline CLI requires Node.js `>=24.14.1`. Inspect the current CLI package’s engine constraint before building.
+- Inspect the current CLI package’s `engines.node` before building. Compare that constraint with shell Node and check the embedded host Node version separately.
 - An example macOS Live app path is `/Applications/Ableton Live 12 Beta.app`.
 - An example host module path is `/Applications/Ableton Live 12 Beta.app/Contents/Helpers/ExtensionHost/ExtensionHostNodeModule.node`.
 - Get the packages from the official SDK download. Check the current documentation for how to install them.

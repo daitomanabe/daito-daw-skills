@@ -40,4 +40,4 @@ const slot = context.getObjectFromHandle(handle, ClipSlot);
 if (slot.clip) await slot.deleteClip();
 ```
 
-Use `DataModelObject` plus `instanceof` when the scope can produce mixed classes.
+Use `DataModelObject` plus `instanceof MidiClip` before editing notes on a mixed selection. In Live 13 Beta from 13.0b26, handle Step Sequencer input as a separate case and check the installed SDK for a supported operation. A manual conversion to a MIDI-note clip is an option when the user wants ordinary note editing. [Live 13 beta notes](https://www.ableton.com/en/release-notes/live-13-beta/)

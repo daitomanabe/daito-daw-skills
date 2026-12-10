@@ -7,14 +7,14 @@ description: Route and scope Ableton Extensions SDK work. Use to understand what
 
 # Ableton Extension SDK
 
-Use this as the router skill for Ableton Live Extensions SDK work. The SDK is a Live-internal Node.js/TypeScript extension system, not an external `.als` writer.
+Use this to plan TypeScript or JavaScript extensions that run inside Live and act on the current Set.
 
 ## First Checks
 
-1. Download the matching SDK from [Ableton](https://ableton.github.io/extensions-sdk/) and extract it outside the public source tree. Keep the Live build, SDK package version and API version distinct.
-2. Re-check the local docs, examples, tarballs, and host path before making version-sensitive claims.
-3. Anchor implementation on `activate(activation) -> initialize(activation, "1.0.0") -> context.application.song / context.commands / context.ui / context.resources`.
-4. Do not frame Extensions SDK work as direct `.als` generation, Max for Live, Remote Scripts, or real-time audio/MIDI routing.
+1. Read the [compatibility notes](references/compatibility.md) and identify the Live edition and build. Use the official SDK archive for that beta track.
+2. Read the downloaded packages and declarations for the SDK revision, CLI Node requirement and supported API versions. Check the host separately for runtime-specific globals and behavior.
+3. Start from `activate(activation)` and `initialize(activation, apiVersion)`. Use an API version supported by the selected SDK and host, and match the manifest to it.
+4. Route Live Set file creation to `als-generator`, real-time in-device processing to `max-for-live-device` and Link Audio to `ableton-link-audio-sdk`.
 
 ## Skill Map
 
@@ -35,11 +35,11 @@ If a task crosses boundaries, load multiple child skills in implementation order
 
 ## Capability Boundaries
 
-Treat these as explicit SDK boundaries unless the current SDK proves otherwise:
+Use the installed SDK declarations to confirm capabilities for the target build.
 
 - Good fit: Live Set mutation, offline/batch analysis, project import, clip creation, MIDI-note generation, native device insertion, parameter edits, context menus, modal/progress UI.
-- Poor fit: real-time audio DSP, low-latency MIDI routing, native Live UI drawing, third-party plug-in loading, long-lived background services, hidden warp-marker editing APIs.
-- Loop-head detection is not a built-in SDK method in the inspected beta; implement custom Node-side analysis and feed the result into clip creation.
+- The API 1.0.0 baseline includes native device insertion and readable Warp Marker metadata. Check the declarations for additional editing or loading capabilities.
+- For loop heads, use Node-side analysis and feed the result into clip creation. Confirm any newer built-in operation in the installed SDK.
 
 ## Reference
 
