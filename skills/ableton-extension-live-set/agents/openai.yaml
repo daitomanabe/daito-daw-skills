@@ -1,0 +1,4 @@
+interface:
+  display_name: "Ableton Extension Live Set"
+  short_description: "Manipulate Live Set objects"
+  default_prompt: "Use $ableton-extension-live-set to create tracks, scenes, cue points, and arrangement structures."

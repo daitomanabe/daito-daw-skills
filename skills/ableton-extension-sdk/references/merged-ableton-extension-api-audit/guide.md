@@ -1,0 +1,27 @@
+
+# Ableton Extension API Audit
+
+Use this before making version-sensitive claims or implementing against uncertain SDK methods.
+
+## Workflow
+
+1. Locate the extracted official SDK and record its version.
+2. List the bundled tarballs and examples.
+3. Prefer the SDK type definition over rendered HTML noise:
+   Use `tar -tzf "$SDK_ARCHIVE"` to find the declaration file, then `tar -xOzf "$SDK_ARCHIVE" package/dist/index.d.mts` if that path exists.
+4. Search the type definition for the exact class, method, type, or enum.
+5. Cross-check examples only after confirming the public type surface.
+6. Report absent APIs explicitly. Do not invent hidden setters or Live Object Model methods.
+
+## Useful Checks
+
+- API versions: search `EXTENSIONS_API_VERSIONS`.
+- Init flow: search `initialize`, `ActivationContext`, `ExtensionContext`.
+- UI: search `ContextMenuScope`, `showModalDialog`, `withinProgressDialog`.
+- Clips: search `createAudioClip`, `createMidiClip`, `ClipLoopSettings`, `WarpMode`.
+- Devices: search `insertDevice`, `DeviceParameter`, `Simpler`, `DrumRack`.
+- Files: search `importIntoProject`, `renderPreFxAudio`, `Environment`.
+
+## Output Standard
+
+State what was verified from the local SDK, what remains inferred, and which local file or tarball was inspected.

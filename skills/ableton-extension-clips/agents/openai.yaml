@@ -1,0 +1,4 @@
+interface:
+  display_name: "Ableton Extension Clips"
+  short_description: "Work with audio and MIDI clips"
+  default_prompt: "Use $ableton-extension-clips to create, import, warp, loop, or edit MIDI and audio clips."

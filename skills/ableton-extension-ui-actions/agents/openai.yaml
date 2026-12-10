@@ -1,0 +1,4 @@
+interface:
+  display_name: "Ableton Extension UI Actions"
+  short_description: "Build context menus and dialogs"
+  default_prompt: "Use $ableton-extension-ui-actions to add commands, context menu actions, modal dialogs, or progress UI."

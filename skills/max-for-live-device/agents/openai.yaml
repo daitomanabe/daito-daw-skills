@@ -1,0 +1,4 @@
+interface:
+  display_name: "Max for Live Device"
+  short_description: "Create and validate Max for Live devices"
+  default_prompt: "Use $max-for-live-device to create a Max for Live audio effect device for Ableton Live."

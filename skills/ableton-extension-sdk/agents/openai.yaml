@@ -1,0 +1,4 @@
+interface:
+  display_name: "Ableton Extension SDK"
+  short_description: "Route Ableton Extensions SDK tasks"
+  default_prompt: "Use $ableton-extension-sdk to plan and route an Ableton Extensions SDK implementation."

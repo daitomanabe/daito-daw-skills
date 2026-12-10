@@ -1,0 +1,4 @@
+interface:
+  display_name: "Ableton Extension Scaffold"
+  short_description: "Create Extension SDK projects"
+  default_prompt: "Use $ableton-extension-scaffold to create or adapt a new Ableton Extensions SDK project."

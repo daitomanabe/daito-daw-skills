@@ -1,0 +1,4 @@
+interface:
+  display_name: "Ableton Extension Run Package"
+  short_description: "Run and package Live extensions"
+  default_prompt: "Use $ableton-extension-run-package to run, debug, or package an Ableton Live extension."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Ableton Extension Devices Mixer"
+  short_description: "Edit devices, racks, and mixer"
+  default_prompt: "Use $ableton-extension-devices-mixer to insert devices, edit parameters, racks, Simplers, or mixer state."

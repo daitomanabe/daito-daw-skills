@@ -1,0 +1,4 @@
+interface:
+  display_name: "Ableton Extension Resources Analysis"
+  short_description: "Import, render, and analyze audio"
+  default_prompt: "Use $ableton-extension-resources-analysis to import project files, render pre-FX audio, or analyze audio for an extension."
